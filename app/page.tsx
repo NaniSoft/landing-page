@@ -6,7 +6,6 @@ import { Diagram } from '@nanisoft/prism-ui/components/diagram';
 import { ProductMark } from '@nanisoft/prism-ui/components/product-mark';
 import { AlphaLensMark, AtlasMark, NexusMark } from '@nanisoft/prism-ui/components/product-marks';
 import { PulseGraph } from '@nanisoft/prism-ui/components/pulse-graph';
-import { Reveal } from '@nanisoft/prism-ui/components/reveal';
 import { Section, SectionHeading } from '@nanisoft/prism-ui/components/section';
 import { Heading, Text } from '@nanisoft/prism-ui/components/typography';
 import { Cta01 } from '@nanisoft/prism-ui/blocks/cta-01';
@@ -193,12 +192,8 @@ export default function Landing(): ReactElement {
   return (
     <SiteChrome>
       <JsonLd data={JSON_LD} />
-      {/* The page's one continuous ground, as the published Block rather than an
-          assembly: the aurora wash at full presence, the particle field, the fixed
-          atmosphere layer and the bar's scroll transparency, chosen by props. The
-          stacking contract the ground needs is the chrome's to hold, and it does:
-          the main element carries the `site-main` slot. */}
-      <Ground01 />
+      {/* The page's one continuous ground: subtle aurora wash, no particle field. */}
+      <Ground01 particles={false} intensity="subtle" />
       <>
 
         {/* The thesis, the page's own h1, and the family it built.
@@ -215,7 +210,7 @@ export default function Landing(): ReactElement {
             second logo forty pixels below it was the same word twice in the one
             place a reader looks first. The thesis is the first thing in the copy
             column now. */}
-        <Section data-slot="nanisoft-hero" size="tall">
+        <Section data-slot="nanisoft-hero" size="default">
           <div className="site-hero">
             <div className="site-hero__copy">
               <Heading as="h1" size="3xl" className="site-display">
@@ -254,11 +249,8 @@ export default function Landing(): ReactElement {
             The wrapper carries `id="pipeline"` because the catalogue's Blocks spread no
             props and a deep link into this page has to keep resolving. The one rule the
             catalogue gives a consumer is that it owns the element. */}
-        {/* The bands a reader scrolls to arrive on the design system's own
-            reveal; the hero, the strip and the closing ask stay still. */}
-        <Reveal>
         <Section id="pipeline">
-          <SectionHeading as="h2" title={heading(PIPELINE.label, PIPELINE.spectrum)} className="mb-10" />
+          <SectionHeading as="h2" align="left" title={heading(PIPELINE.label, PIPELINE.spectrum)} className="mb-10" />
           <div className="site-pipeline">
             <div className="site-pipeline__figure">
               <InstrumentPanel01
@@ -286,7 +278,6 @@ export default function Landing(): ReactElement {
           </div>
           <p className="site-caption">{PIPELINE.caption}</p>
         </Section>
-        </Reveal>
 
         {/* The products, as a ledger. One of the two bands that carry a second pack: each
             row's mark is its product's own boundary, and the mark is the only element in
@@ -302,9 +293,8 @@ export default function Landing(): ReactElement {
             constellation's is: a site class cannot carry a transition the design
             system prices, and an unlayered hover that changes in one frame is the
             reduced-motion answer the ground already gave. */}
-        <Reveal delay={1}>
         <Section>
-          <SectionHeading as="h2" title={heading(PRODUCTS.label, PRODUCTS.spectrum)} className="mb-10" />
+          <SectionHeading as="h2" align="left" title={heading(PRODUCTS.label, PRODUCTS.spectrum)} className="mb-10" />
           <ul data-slot="product-grid" className="site-products">
             {PRODUCTS.rows.map((product) => {
               const pack = markPack(product.id)
@@ -330,7 +320,6 @@ export default function Landing(): ReactElement {
             })}
           </ul>
         </Section>
-        </Reveal>
 
         {/* The architecture, framed as the schematic it is. The five-node graph used to be
             a client component because it resolved five pack inks in JavaScript at mount,
@@ -347,9 +336,8 @@ export default function Landing(): ReactElement {
             to infer. The figure is capped at the panel width the pipeline figure uses,
             so the page's two framed drawings share one width and the band rhythm reads
             as a pair rather than as two guesses. */}
-        <Reveal>
         <Section>
-          <SectionHeading as="h2" title={heading(ARCHITECTURE.label, ARCHITECTURE.spectrum)} className="mb-10" />
+          <SectionHeading as="h2" align="left" title={heading(ARCHITECTURE.label, ARCHITECTURE.spectrum)} className="mb-10" />
           <div className="site-schematic">
             <InstrumentPanel01
               label={ARCHITECTURE.panel.label}
@@ -364,7 +352,6 @@ export default function Landing(): ReactElement {
           </div>
           <p className="site-caption">{ARCHITECTURE.caption}</p>
         </Section>
-        </Reveal>
 
         {/* Why Nanisoft, as three claims in three containers.
 
@@ -382,9 +369,8 @@ export default function Landing(): ReactElement {
             stays behind the whole sentence and only the frame and the arrangement change.
             No ordinal, no icon and no badge: this band carried a decorative number once
             and it went. */}
-        <Reveal delay={1}>
         <Section>
-          <SectionHeading as="h2" title={heading(WHY.label, WHY.spectrum)} className="mb-10" />
+          <SectionHeading as="h2" align="left" title={heading(WHY.label, WHY.spectrum)} className="mb-10" />
           <ul className="site-pillars">
             {WHY.pillars.map((pillar) => (
               <li key={pillar.name} className="site-pillar" data-shape={pillar.shape}>
@@ -394,7 +380,6 @@ export default function Landing(): ReactElement {
             ))}
           </ul>
         </Section>
-        </Reveal>
 
         {/* The manifesto, as the page's one editorial stop.
 
@@ -404,7 +389,6 @@ export default function Landing(): ReactElement {
             the floor, six stations, one packet, and the products that come off
             the end. The copy is on the muted surface rather than on the drawing,
             so contrast is the design system's and not a guess about a picture. */}
-        <Reveal>
         <MediaBand01
           headingLevel="h2"
           className="site-media-band"
@@ -416,7 +400,6 @@ export default function Landing(): ReactElement {
           media={<EditorialFactory />}
           caption="A schematic of the floor, not a photograph. Six stations, one packet, and the products that come off the end."
         />
-        </Reveal>
 
         {/* The closing band. Both actions are anchors, and that is the one rendered change
             the migration exists to make: the old page passed a destination to a component

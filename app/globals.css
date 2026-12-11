@@ -181,6 +181,14 @@ body {
   stroke: rgb(from var(--foreground) r g b / var(--veil-light));
 }
 
+.site-factory__ground {
+  fill: var(--muted);
+}
+
+.site-factory__line {
+  stroke: var(--muted-foreground);
+}
+
 /*
  * The central ring of the constellation, in the pack's primary. The ring pulses
  * on the ambient cycle, and the ink it pulses in is the ground's own signal
@@ -327,7 +335,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--border);
+  color: var(--muted-foreground);
 }
 
 .site-constellation__centre {
@@ -706,7 +714,7 @@ body {
  */
 .site-product__tagline {
   max-width: 52ch;
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   text-wrap: pretty;

@@ -101,7 +101,7 @@ export default async function BlogPage({ params }: PageProps): Promise<ReactElem
           <ul className="site-blog-list">
             {posts.map((post) => (
               <li key={post.url}>
-                <Link href={post.url} className="site-blog-list__title">
+                <Link href={post.url} prefetch={false} className="site-blog-list__title">
                   {post.data.title}
                 </Link>
                 <p className="site-blog-list__description">{post.data.description}</p>

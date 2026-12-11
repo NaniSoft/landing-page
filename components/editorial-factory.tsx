@@ -35,14 +35,14 @@ export function EditorialFactory() {
       preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
     >
-      <rect width="1200" height="675" className="fill-muted" />
+      <rect width="1200" height="675" className="site-factory__ground" />
 
-      <g className="site-factory__wash stroke-border" strokeWidth="1.5">
+      <g className="site-factory__wash site-factory__line" strokeWidth="1.5">
         <rect x="110" y="118" width="980" height="392" rx="12" />
         <rect x="146" y="154" width="908" height="320" rx="8" />
       </g>
 
-      <g className="stroke-border" strokeWidth="1.5" fill="none">
+      <g className="site-factory__line" strokeWidth="1.5" fill="none">
         <path d="M 110 205 H 1090" />
         <path d="M 180 154 V 474 M 1020 154 V 474" />
         <path d="M 146 300 H 1054" strokeDasharray="2 10" />
@@ -68,7 +68,7 @@ export function EditorialFactory() {
         ))}
       </g>
 
-      <g className="stroke-border" strokeWidth="1.5" fill="none">
+      <g className="site-factory__line" strokeWidth="1.5" fill="none">
         <path d="M 100 500 H 1100" />
         <path d="M 100 500 L 164 456 H 1036 L 1100 500" />
         <path d="M 100 500 L 164 544 H 1036 L 1100 500" />

@@ -173,8 +173,8 @@ export const PRODUCTS = {
 const ARCHITECTURE_NODES: DiagramNode[] = [
   { id: 'prism', name: 'Prism', x: 380, y: 62 },
   { id: 'nexus', name: 'Nexus', x: 380, y: 196 },
-  { id: 'atlas', name: 'Atlas', x: 205, y: 330 },
-  { id: 'alphalens', name: 'AlphaLens', x: 555, y: 330 },
+  { id: 'atlas', name: 'Atlas', x: 140, y: 330 },
+  { id: 'alphalens', name: 'AlphaLens', x: 620, y: 330 },
   { id: 'future', name: 'Future Products', x: 380, y: 442 },
 ];
 

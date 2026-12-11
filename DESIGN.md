@@ -85,11 +85,11 @@ components:
 
 The company home is the center of an orbit. Five sites share one design language, and this page draws that fact as a living schematic: NaniSoft at the middle, Prism, Nexus, Atlas and AlphaLens on a dashed orbit around it, one pastel ray per satellite, everything stroked in semantic tokens so the whole figure repaints when the mode turns. The sky pack supplies the light: a beam-blue accent on a near-neutral dark ground (dark is the default; every band exists in light too), never more than one voice of color per section.
 
-The atmosphere is one continuous ground. A fixed aurora-and-particle layer sits behind the entire page at z-index -1, and nothing else competes with it: sections are separated by hairlines and accent washes, not by alternate background bands. Structure is hairline discipline: 1px rules, 2px primary band tops, translucent glass cards, and corners that are always a fraction of the pack radius, never a new number. Motion never bounces; ambient light travels, pulses and sweeps on token-priced cycles and stops cleanly for readers who prefer reduced motion.
+The atmosphere is one continuous ground. A fixed aurora-and-particle layer sits behind the entire page at z-index -1, and nothing else competes with it: sections are separated by hairlines and accent washes, not by alternate background bands. Structure is hairline discipline: 1px rules, 2px primary band tops, translucent glass cards, and corners that are always a fraction of the pack radius, never a new number. Motion never bounces; ambient light travels, pulses and sweeps on token-priced cycles and stops cleanly for readers who prefer reduced motion. Bands render at full opacity from first paint.
 
 This is the only site in the family with a small site-authored stylesheet (app/globals.css). It is a layer over the design system, not a second system: no raw color, no new radii, no transitions, one alias variable, and every class named for what it draws (site-display, site-hero, site-pillar, site-factory, site-constellation).
 
-**Sources of truth:** every value below is recorded from the pinned `@nanisoft/prism-ui@1.13.0` stylesheet (`data-pack="sky"`), which is normative, plus `app/globals.css` for the site classes. Dark values are the default rendering; `-day` siblings are the light mode. The family accents (ray-cyan, ray-mint, ray-gold, ray-sky) may appear only inside product marks.
+**Sources of truth:** every value below is recorded from the pinned `@nanisoft/prism-ui@1.14.0` stylesheet (`data-pack="sky"`), which is normative, plus `app/globals.css` for the site classes. Dark values are the default rendering; `-day` siblings are the light mode. The family accents (ray-cyan, ray-mint, ray-gold, ray-sky) may appear only inside product marks.
 
 **Key Characteristics:**
 - One sky ground, dark first, one beam of accent color per section
@@ -98,7 +98,7 @@ This is the only site in the family with a small site-authored stylesheet (app/g
 - Hairline structure: 1px rules, 2px primary band tops, glass at token-transparency
 - Diagrams as figures: the constellation orbit and the editorial factory floor
 - Corners are spent, never declared: a fraction of the 0.5rem pack radius
-- Motion that never bounces: token durations, expo-out eases, scroll-driven reveals
+- Motion that never bounces: token durations, expo-out eases, content at full opacity before any scroll
 
 ## Colors
 
@@ -222,7 +222,7 @@ Site-owned by decision (the family's four blog lists are four deliberate designs
 - **Do** spend corners as fractions of the 0.5rem pack radius (`calc(var(--radius) * 0.8)` in site classes).
 - **Do** draw figures in semantic tokens and veil rungs so they survive both modes and stopped animation.
 - **Do** state facts in the present tense of design: the page says what the system is, and dates its facts.
-- **Do** wrap only scrolled-to bands in Reveal; the hero, the ticker and the closing call stay still.
+- **Do** keep every band at full opacity at rest; no band on this page is wrapped in Reveal, because a band below the fold measured at 0.35 opacity before it was scrolled to.
 
 ### Don't:
 - **Don't** introduce a second background surface; the ground is one continuous layer.
